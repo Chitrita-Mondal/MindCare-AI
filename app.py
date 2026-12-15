@@ -3,10 +3,12 @@ from flask import Flask
 from config import Config
 from database import db
 from database.models import User
+from routes.ai_routes import ai_bp
 
 def create_app():
     app = Flask(__name__)
     app.config.from_object(Config)
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
 
     db.init_app(app)
 

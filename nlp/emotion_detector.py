@@ -1,16 +1,44 @@
+from transformers import pipeline
+
+
 class EmotionDetector:
 
     def __init__(self):
-        self.model_name = "Emotion Detection Model"
+        self.classifier = pipeline(
+            "text-classification",
+            model="j-hartmann/emotion-english-distilroberta-base",
+            top_k=None
+        )
 
     def predict_emotion(self, text):
-        if not text.strip():
+
+        if not text or not text.strip():
             return {
                 "emotion": "unknown",
-                "confidence": 0.0
+                "confidence": 0.0,
+                "top_emotions": []
             }
 
+        results = self.classifier(text)[0]
+
+        sorted_results = sorted(
+            results,
+            key=lambda item: item["score"],
+            reverse=True
+        )
+
+        best_result = sorted_results[0]
+
+        top_emotions = [
+            {
+                "emotion": item["label"],
+                "confidence": round(item["score"], 4)
+            }
+            for item in sorted_results[:3]
+        ]
+
         return {
-            "emotion": "pending",
-            "confidence": 0.0
+            "emotion": best_result["label"],
+            "confidence": round(best_result["score"], 4),
+            "top_emotions": top_emotions
         }
