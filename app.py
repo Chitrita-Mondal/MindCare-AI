@@ -1,16 +1,50 @@
 
 from flask import Flask
+from flask_login import LoginManager
+
 from config import Config
-from database import db
+from database import db, login_manager, csrf
 from database.models import User
 from routes.ai_routes import ai_bp
+from routes.auth_routes import auth_bp
 
-def create_app():
+
+def create_app(test_config=None):
     app = Flask(__name__)
-    app.config.from_object(Config)
-    app.register_blueprint(ai_bp, url_prefix="/api/ai")
 
+    app.config.from_object(Config)
+
+    if test_config:
+        app.config.update(test_config)
+
+    # Initialize database
     db.init_app(app)
+
+    # Initialize CSRF protection
+    csrf.init_app(app)
+
+    # Initialize Flask-Login
+    login_manager.init_app(app)
+    login_manager.login_view = None
+    # Return JSON for unauthorized API requests
+    @login_manager.unauthorized_handler
+    def unauthorized():
+        from flask import jsonify
+        return jsonify({
+            "error": "Authentication required"
+        }), 401
+
+    # Load logged-in user from database
+    @login_manager.user_loader
+    def load_user(user_id):
+        try:
+            return db.session.get(User, int(user_id))
+        except (ValueError, TypeError):
+            return None
+
+    # Register existing AI routes
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
+    app.register_blueprint(auth_bp, url_prefix="/api/auth")
 
     @app.route("/")
     def home():
