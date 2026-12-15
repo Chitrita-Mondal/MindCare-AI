@@ -1,0 +1,12 @@
+Flask
+Flask-Login
+Flask-SQLAlchemy
+Werkzeug
+transformers
+torch
+scikit-learn
+pandas
+numpy
+nltk
+joblib
+python-dotenv
