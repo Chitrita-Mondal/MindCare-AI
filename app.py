@@ -1,5 +1,5 @@
 
-from flask import Flask
+from flask import Flask, render_template
 from flask_login import LoginManager
 
 from config import Config
@@ -7,7 +7,7 @@ from database import db, login_manager, csrf
 from database.models import User
 from routes.ai_routes import ai_bp
 from routes.auth_routes import auth_bp
-
+from routes.page_routes import pages_bp
 
 def create_app(test_config=None):
     app = Flask(__name__)
@@ -45,10 +45,11 @@ def create_app(test_config=None):
     # Register existing AI routes
     app.register_blueprint(ai_bp, url_prefix="/api/ai")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(pages_bp)
 
     @app.route("/")
     def home():
-        return "MindCare AI is running successfully!"
+        return render_template("index.html")
 
     return app
 
