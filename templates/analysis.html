@@ -1,0 +1,113 @@
+
+{% extends "base.html" %}
+
+{% block title %}Emotion Reflection | MindCare AI{% endblock %}
+
+{% block navigation %}
+    <a href="#" id="dashboardLink">Dashboard</a>
+    <button type="button" class="btn btn-secondary" id="logoutBtn">
+        Logout
+    </button>
+{% endblock %}
+
+{% block content %}
+
+<section class="analysis-container">
+
+    <div class="analysis-heading">
+        <p class="eyebrow">EMOTION REFLECTION</p>
+        <h1>How are you feeling today?</h1>
+        <p>
+            Share a little about what's on your mind.
+            MindCare AI will offer an AI-generated reflection.
+        </p>
+    </div>
+
+    <div class="analysis-card">
+
+        <form id="analysisForm">
+
+            <div class="form-group">
+                <label for="journalText">Your thoughts</label>
+                <textarea
+                    id="journalText"
+                    name="text"
+                    placeholder="Write about your day, your thoughts or how you're feeling..."
+                    required
+                ></textarea>
+            </div>
+
+            <p class="privacy-note">
+                Avoid including passwords, addresses or other identifying information.
+                Sharing is optional.
+            </p>
+
+            <button type="submit" class="btn">
+                Analyse My Reflection
+            </button>
+
+            <p id="analysisMessage" class="form-message" role="status"></p>
+
+        </form>
+
+    </div>
+
+    <section id="resultSection" class="result-section" hidden>
+
+        <h2>Your Reflection</h2>
+
+        <div class="result-card">
+            <h3>Possible Emotion</h3>
+            <p id="emotionResult"></p>
+            <p id="confidenceResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>AI Explanation</h3>
+            <p id="explanationResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>Possible Contexts</h3>
+            <ul id="contextResult"></ul>
+        </div>
+
+        <div class="result-card">
+            <h3>Words Identified</h3>
+            <p id="evidenceResult"></p>
+        </div>
+
+        <div class="result-card">
+            <h3>Does this reflection feel accurate?</h3>
+
+            <label for="reportedEmotion">
+                How would you describe your emotion?
+            </label>
+
+            <select id="reportedEmotion">
+                <option value="">Choose an emotion</option>
+                <option value="joy">Joy</option>
+                <option value="sadness">Sadness</option>
+                <option value="anger">Anger</option>
+                <option value="fear">Fear</option>
+                <option value="surprise">Surprise</option>
+                <option value="neutral">Neutral</option>
+            </select>
+
+            <button type="button" class="btn" id="feedbackBtn">
+                Submit Feedback
+            </button>
+
+            <p id="feedbackMessage" class="form-message" role="status"></p>
+        </div>
+
+    </section>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/analysis.js') }}"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

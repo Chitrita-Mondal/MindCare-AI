@@ -1,0 +1,78 @@
+
+{% extends "base.html" %}
+
+{% block title %}Create Account | MindCare AI{% endblock %}
+
+{% block navigation %}
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('pages.login_page') }}">Login</a>
+{% endblock %}
+
+{% block content %}
+
+<div class="form-container">
+
+    <h2>Create Your Account</h2>
+
+    <p class="form-description">
+        Create a personal space to reflect on your wellbeing.
+    </p>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Choose a username"
+                autocomplete="username"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email"
+                autocomplete="email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+                required
+            >
+        </div>
+
+        <button type="submit" class="btn">
+            Create Account
+        </button>
+
+        <p id="registerMessage" class="form-message" role="status"></p>
+
+    </form>
+
+    <p class="form-switch">
+        Already have an account?
+        <a href="{{ url_for('pages.login_page') }}">Login here</a>
+    </p>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+{% endblock %}

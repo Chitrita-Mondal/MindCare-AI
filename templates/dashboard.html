@@ -1,0 +1,66 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | MindCare AI{% endblock %}
+
+{% block navigation %}
+
+    <button type="button" class="btn btn-secondary" id="logoutBtn">
+        Logout
+    </button>
+{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <p class="eyebrow">YOUR PERSONAL SPACE</p>
+    <h1>Welcome, <span id="username">Student</span>!</h1>
+    <p>
+        Take a moment to check in with yourself.
+        Your wellbeing matters.
+    </p>
+</section>
+
+<section class="dashboard-grid">
+
+    <div class="dashboard-card">
+        <h2>Emotion Reflection</h2>
+        <p>
+            Explore possible emotional patterns through
+            AI-assisted reflection.
+        </p>
+        <a href="#" class="btn" id="analysisLink">
+            Start Reflection
+        </a>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Context Awareness</h2>
+        <p>
+            Explore everyday situations that may be
+            influencing how you feel.
+        </p>
+        <span class="feature-status">Included in Emotion Reflection</span>
+    </div>
+
+    <div class="dashboard-card">
+        <h2>Your Wellbeing</h2>
+        <p>
+            Take small, manageable steps towards
+            understanding your experiences.
+        </p>
+        <span class="feature-status">More features planned</span>
+    </div>
+
+</section>
+
+<p class="dashboard-note">
+    MindCare AI provides supportive reflections, not medical diagnoses
+    or professional mental health care.
+</p>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

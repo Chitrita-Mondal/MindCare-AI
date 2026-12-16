@@ -1,0 +1,77 @@
+
+{% extends "base.html" %}
+
+{% block title %}Home | MindCare AI{% endblock %}
+
+{% block navigation %}
+    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('pages.login_page') }}">Login</a>
+    <a href="{{ url_for('pages.register_page') }}" class="btn">Get Started</a>
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+
+    <div class="hero-text">
+        <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+
+        <h1>
+            Understand your emotions.
+            <span>Take care of your wellbeing.</span>
+        </h1>
+
+        <p>
+            MindCare AI helps students reflect on their emotions,
+            understand everyday pressures and explore small,
+            supportive steps towards wellbeing.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('pages.register_page') }}" class="btn">
+                Get Started
+            </a>
+
+            <a href="{{ url_for('pages.login_page') }}" class="btn btn-secondary">
+                Login
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>What MindCare AI offers</h2>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <h3>Emotion Reflection</h3>
+            <p>
+                Explore AI-generated emotional insights
+                based on the text you share.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Context Awareness</h3>
+            <p>
+                Identify possible everyday pressures
+                such as academic or social concerns.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>Personal Insights</h3>
+            <p>
+                Reflect on your experiences and
+                review your own feedback.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
