@@ -4,18 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+    <meta name="theme-color" content="#f5f7f1">
+
     <title>{% block title %}MindCare AI{% endblock %}</title>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
-<body>
+<body class="{% block body_class %}{% endblock %}">
 
     <header class="navbar">
-        <div class="logo">
+        <a href="{{ url_for('home') }}" class="logo">
+            <span class="logo-mark">✿</span>
             MindCare <span>AI</span>
-        </div>
+        </a>
 
         <nav>
             {% block navigation %}
@@ -29,12 +32,8 @@
     </main>
 
     <footer class="footer">
-        <p>
-            MindCare AI — A student mental wellness support system.
-        </p>
-        <p>
-            AI-generated insights are not medical diagnoses.
-        </p>
+        <p>MindCare AI — A little care for a healthier mind.</p>
+        <p>AI-generated insights are not medical diagnoses.</p>
     </footer>
 
     {% block scripts %}

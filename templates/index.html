@@ -1,77 +1,247 @@
-
 {% extends "base.html" %}
 
 {% block title %}Home | MindCare AI{% endblock %}
 
 {% block navigation %}
-    <a href="{{ url_for('home') }}">Home</a>
+    <a href="{{ url_for('home') }}" class="home-active">Home</a>
     <a href="{{ url_for('pages.login_page') }}">Login</a>
-    <a href="{{ url_for('pages.register_page') }}" class="btn">Get Started</a>
+    <a href="{{ url_for('pages.register_page') }}" class="nav-cta">
+        Get Started <span>↗</span>
+    </a>
 {% endblock %}
 
 {% block content %}
 
-<section class="hero">
+<div class="home-page">
 
-    <div class="hero-text">
-        <p class="eyebrow">YOUR PERSONAL WELLNESS SPACE</p>
+    <!-- HERO SECTION -->
+    <section class="home-hero">
 
-        <h1>
-            Understand your emotions.
-            <span>Take care of your wellbeing.</span>
-        </h1>
+        <div class="home-hero-content">
+
+            <div class="home-eyebrow">
+                <span class="eyebrow-dot"></span>
+                YOUR PERSONAL WELLNESS SPACE
+            </div>
+
+            <h1>
+                Understand your emotions.
+                <span>Embrace your wellbeing.</span>
+            </h1>
+
+            <p class="home-description">
+                Every feeling has a story. Take a gentle pause,
+                explore what's on your mind and discover little
+                ways to care for yourself with MindCare AI.
+            </p>
+
+            <div class="home-actions">
+
+                <a href="{{ url_for('pages.register_page') }}"
+                   class="home-primary-btn">
+                    Begin your journey <span>→</span>
+                </a>
+
+                <a href="{{ url_for('pages.login_page') }}"
+                   class="home-secondary-btn">
+                    Welcome back
+                </a>
+
+            </div>
+
+            <div class="home-trust">
+                <span>♡</span>
+                A gentle space for reflection, growth and self-care.
+            </div>
+
+        </div>
+
+
+        <!-- ILLUSTRATION -->
+        <div class="home-illustration">
+
+            <div class="illustration-circle"></div>
+
+            <div class="floating-note note-one">♡</div>
+            <div class="floating-note note-two">✦</div>
+            <div class="floating-note note-three">✿</div>
+
+            <div class="illustration-label">
+                <span>☁</span>
+                It's okay to take it slow.
+            </div>
+
+            <div class="illustration-person">
+
+                <div class="person-hair"></div>
+                <div class="person-head"></div>
+                <div class="person-body"></div>
+                <div class="person-arm"></div>
+
+            </div>
+
+            <div class="illustration-plant plant-left">
+                <div class="plant-leaf leaf-one"></div>
+                <div class="plant-leaf leaf-two"></div>
+                <div class="plant-leaf leaf-three"></div>
+                <div class="plant-stem"></div>
+            </div>
+
+            <div class="illustration-plant plant-right">
+                <div class="plant-leaf leaf-one"></div>
+                <div class="plant-leaf leaf-two"></div>
+                <div class="plant-leaf leaf-three"></div>
+                <div class="plant-stem"></div>
+            </div>
+
+            <div class="illustration-ground"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WELCOME STRIP -->
+    <section class="welcome-strip">
+
+        <span>✧</span>
 
         <p>
-            MindCare AI helps students reflect on their emotions,
-            understand everyday pressures and explore small,
-            supportive steps towards wellbeing.
+            You don't have to have everything figured out.
+            One small step is enough.
         </p>
 
-        <div class="hero-buttons">
-            <a href="{{ url_for('pages.register_page') }}" class="btn">
-                Get Started
-            </a>
+        <span>✧</span>
 
-            <a href="{{ url_for('pages.login_page') }}" class="btn btn-secondary">
-                Login
-            </a>
-        </div>
-    </div>
+    </section>
 
-</section>
 
-<section class="features">
+    <!-- FEATURES -->
+    <section class="home-features">
 
-    <h2>What MindCare AI offers</h2>
+        <div class="section-heading">
 
-    <div class="feature-grid">
+            <p class="home-eyebrow">A LITTLE CARE GOES A LONG WAY</p>
 
-        <div class="feature-card">
-            <h3>Emotion Reflection</h3>
+            <h2>
+                A space to understand
+                <span>yourself better.</span>
+            </h2>
+
             <p>
-                Explore AI-generated emotional insights
-                based on the text you share.
+                Explore your emotions, reflect on your experiences
+                and take meaningful little steps towards wellbeing.
+            </p>
+
+        </div>
+
+
+        <div class="home-feature-grid">
+
+            <article class="home-feature-card feature-blue">
+
+                <div class="feature-icon">♡</div>
+
+                <span class="feature-number">01 / REFLECT</span>
+
+                <h3>Emotion Reflection</h3>
+
+                <p>
+                    Explore AI-generated emotional insights
+                    based on the thoughts and feelings you share.
+                </p>
+
+                <div class="feature-decoration">♡</div>
+
+            </article>
+
+
+            <article class="home-feature-card feature-green">
+
+                <div class="feature-icon">✿</div>
+
+                <span class="feature-number">02 / UNDERSTAND</span>
+
+                <h3>Context Awareness</h3>
+
+                <p>
+                    Explore possible everyday pressures,
+                    including academic and social concerns.
+                </p>
+
+                <div class="feature-decoration">✿</div>
+
+            </article>
+
+
+            <article class="home-feature-card feature-peach">
+
+                <div class="feature-icon">✧</div>
+
+                <span class="feature-number">03 / GROW</span>
+
+                <h3>Personal Insights</h3>
+
+                <p>
+                    Reflect on your experiences and review
+                    your personal feedback along the way.
+                </p>
+
+                <div class="feature-decoration">✧</div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- MOTIVATIONAL SECTION -->
+    <section class="home-quote">
+
+        <div class="quote-decoration quote-left">“</div>
+
+        <p class="quote-label">A GENTLE REMINDER</p>
+
+        <h2>
+            Healing isn't about becoming
+            someone new. It's about
+            <span>being kinder to who you are.</span>
+        </h2>
+
+        <p class="quote-caption">
+            Take a breath. You're allowed to grow at your own pace.
+        </p>
+
+        <div class="quote-decoration quote-right">✿</div>
+
+    </section>
+
+
+    <!-- FINAL CALL TO ACTION -->
+    <section class="home-bottom">
+
+        <div>
+            <p class="home-eyebrow">YOUR JOURNEY STARTS HERE</p>
+
+            <h2>
+                Make a little room
+                <span>for yourself.</span>
+            </h2>
+
+            <p>
+                Your feelings deserve attention.
+                Your wellbeing deserves care.
             </p>
         </div>
 
-        <div class="feature-card">
-            <h3>Context Awareness</h3>
-            <p>
-                Identify possible everyday pressures
-                such as academic or social concerns.
-            </p>
-        </div>
+        <a href="{{ url_for('pages.register_page') }}"
+           class="home-primary-btn">
+            Create your space <span>→</span>
+        </a>
 
-        <div class="feature-card">
-            <h3>Personal Insights</h3>
-            <p>
-                Reflect on your experiences and
-                review your own feedback.
-            </p>
-        </div>
+    </section>
 
-    </div>
-
-</section>
+</div>
 
 {% endblock %}

@@ -1,3 +1,4 @@
+import emoji
 from transformers import pipeline
 
 
@@ -10,6 +11,11 @@ class EmotionDetector:
             top_k=None
         )
 
+    def prepare_text(self, text):
+        # Converts emojis to words so the model can understand them
+        text = emoji.demojize(text, delimiters=(" ", " "))
+        return text.replace("_", " ").strip()
+
     def predict_emotion(self, text):
 
         if not text or not text.strip():
@@ -18,6 +24,8 @@ class EmotionDetector:
                 "confidence": 0.0,
                 "top_emotions": []
             }
+
+        text = self.prepare_text(text)
 
         results = self.classifier(text)[0]
 

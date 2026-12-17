@@ -1,5 +1,18 @@
+// MindCare AI - Dashboard (also used for login check and logout on other pages)
 
-// MindCare AI - Dashboard
+async function getDashboardCsrfToken() {
+    const response = await fetch("/api/auth/csrf-token", {
+        credentials: "same-origin"
+    });
+
+    if (!response.ok) {
+        throw new Error("Could not obtain security token.");
+    }
+
+    const data = await response.json();
+    return data.csrf_token;
+}
+
 
 document.addEventListener("DOMContentLoaded", async function () {
 
@@ -27,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async function () {
     }
 
 
-    // Connect the analysis page
+    // Connect page links
     const analysisLink = document.getElementById("analysisLink");
 
     if (analysisLink) {
@@ -48,21 +61,13 @@ document.addEventListener("DOMContentLoaded", async function () {
         logoutButton.addEventListener("click", async function () {
 
             try {
-                const csrfResponse = await fetch("/api/auth/csrf-token", {
-                    credentials: "same-origin"
-                });
-
-                if (!csrfResponse.ok) {
-                    throw new Error("Could not obtain security token.");
-                }
-
-                const csrfData = await csrfResponse.json();
+                const csrfToken = await getDashboardCsrfToken();
 
                 const response = await fetch("/api/auth/logout", {
                     method: "POST",
                     credentials: "same-origin",
                     headers: {
-                        "X-CSRFToken": csrfData.csrf_token
+                        "X-CSRFToken": csrfToken
                     }
                 });
 

@@ -100,3 +100,31 @@ if (registerForm) {
         }
     });
 }
+
+document.querySelectorAll("[data-password-toggle]").forEach(button => {
+
+    button.addEventListener("click", function () {
+
+        const inputId = this.dataset.passwordToggle;
+        const passwordInput = document.getElementById(inputId);
+
+        if (!passwordInput) return;
+
+        const isHidden = passwordInput.type === "password";
+
+        passwordInput.type = isHidden ? "text" : "password";
+
+        this.textContent = isHidden ? "Hide" : "Show";
+
+        this.setAttribute(
+            "aria-label",
+            isHidden ? "Hide password" : "Show password"
+        );
+
+        this.setAttribute(
+            "aria-pressed",
+            String(isHidden)
+        );
+    });
+
+});

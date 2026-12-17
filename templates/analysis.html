@@ -1,10 +1,10 @@
-
 {% extends "base.html" %}
 
 {% block title %}Emotion Reflection | MindCare AI{% endblock %}
 
 {% block navigation %}
     <a href="#" id="dashboardLink">Dashboard</a>
+    <a href="/profile">Profile</a>
     <button type="button" class="btn btn-secondary" id="logoutBtn">
         Logout
     </button>
@@ -37,6 +37,15 @@
                 ></textarea>
             </div>
 
+            <div class="emoji-picker" aria-label="Insert emoji">
+                <button type="button" class="emoji-btn" data-emoji="😊">😊</button>
+                <button type="button" class="emoji-btn" data-emoji="😢">😢</button>
+                <button type="button" class="emoji-btn" data-emoji="😠">😠</button>
+                <button type="button" class="emoji-btn" data-emoji="😨">😨</button>
+                <button type="button" class="emoji-btn" data-emoji="😴">😴</button>
+                <button type="button" class="emoji-btn" data-emoji="😭">😭</button>
+            </div>
+
             <p class="privacy-note">
                 Avoid including passwords, addresses or other identifying information.
                 Sharing is optional.
@@ -52,6 +61,12 @@
 
     </div>
 
+    <div id="crisisBox" class="crisis-box" role="alert" hidden>
+        <h2>You're not alone</h2>
+        <p id="crisisMessage"></p>
+        <ul id="crisisHelplines"></ul>
+    </div>
+
     <section id="resultSection" class="result-section" hidden>
 
         <h2>Your Reflection</h2>
@@ -63,6 +78,11 @@
         </div>
 
         <div class="result-card">
+            <h3>Other Feelings Noticed</h3>
+            <ul id="feelingsResult" class="feeling-list"></ul>
+        </div>
+
+        <div class="result-card">
             <h3>AI Explanation</h3>
             <p id="explanationResult"></p>
         </div>
@@ -70,6 +90,11 @@
         <div class="result-card">
             <h3>Possible Contexts</h3>
             <ul id="contextResult"></ul>
+        </div>
+
+        <div class="result-card">
+            <h3>Small Steps You Can Try</h3>
+            <ul id="tipsResult"></ul>
         </div>
 
         <div class="result-card">
@@ -86,12 +111,18 @@
 
             <select id="reportedEmotion">
                 <option value="">Choose an emotion</option>
-                <option value="joy">Joy</option>
-                <option value="sadness">Sadness</option>
-                <option value="anger">Anger</option>
-                <option value="fear">Fear</option>
-                <option value="surprise">Surprise</option>
-                <option value="neutral">Neutral</option>
+                <option value="joy">😊 Joy</option>
+                <option value="sadness">😢 Sadness</option>
+                <option value="anger">😠 Anger</option>
+                <option value="fear">😨 Fear</option>
+                <option value="surprise">😲 Surprise</option>
+                <option value="disgust">🤢 Disgust</option>
+                <option value="neutral">😐 Neutral</option>
+                <option value="stress_anxiety">😰 Stress / Anxiety</option>
+                <option value="loneliness">🥺 Loneliness</option>
+                <option value="overwhelm_burnout">😵 Overwhelm / Burnout</option>
+                <option value="low_self_esteem">😞 Low self-esteem</option>
+                <option value="hopelessness">🌧️ Hopelessness</option>
             </select>
 
             <button type="button" class="btn" id="feedbackBtn">

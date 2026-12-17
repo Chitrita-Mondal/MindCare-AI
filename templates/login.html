@@ -1,63 +1,195 @@
-
 {% extends "base.html" %}
 
 {% block title %}Login | MindCare AI{% endblock %}
+{% block body_class %}auth-page{% endblock %}
 
 {% block navigation %}
-    <a href="{{ url_for('home') }}">Home</a>
-    <a href="{{ url_for('pages.register_page') }}">Create Account</a>
+    <span class="nav-caption">New to MindCare?</span>
+    <a class="nav-auth-link"
+       href="{{ url_for('pages.register_page') }}">
+        Create account
+    </a>
 {% endblock %}
 
 {% block content %}
 
-<div class="form-container">
+<section class="auth-layout">
 
-    <h2>Welcome Back</h2>
+    <!-- LEFT ILLUSTRATION SECTION -->
+    <div class="auth-visual login-visual">
 
-    <p class="form-description">
-        Log in to continue your wellness journey.
-    </p>
+        <div class="visual-decoration decoration-one"></div>
+        <div class="visual-decoration decoration-two"></div>
 
-    <form id="loginForm">
+        <div class="visual-content">
 
-        <div class="form-group">
-            <label for="email">Email Address</label>
-            <input
-                type="email"
-                id="email"
-                name="email"
-                placeholder="Enter your email"
-                autocomplete="email"
-                required
-            >
+            <span class="visual-label">
+                <span class="status-dot"></span>
+                YOUR MOMENT OF CALM
+            </span>
+
+            <h1>
+                Welcome back
+                <span>to yourself.</span>
+            </h1>
+
+            <p class="visual-description">
+                Take a breath. Slow down.
+                This is your space to pause, reflect
+                and reconnect with how you feel.
+            </p>
+
+            <div class="illustration-area">
+
+                <div class="illustration-circle">
+                    <div class="illustration-sun"></div>
+
+                    <div class="illustration-plant plant-left">
+                        🌿
+                    </div>
+
+                    <div class="illustration-person">
+                        <div class="person-hair"></div>
+                        <div class="person-face"></div>
+                        <div class="person-body"></div>
+                    </div>
+
+                    <div class="illustration-plant plant-right">
+                        🌱
+                    </div>
+
+                    <span class="floating-star star-one">✦</span>
+                    <span class="floating-star star-two">✧</span>
+                    <span class="floating-heart">♡</span>
+                </div>
+
+            </div>
+
+            <div class="visual-quote">
+                <span class="quote-icon">“</span>
+                <p>
+                    You deserve kindness, especially from yourself.
+                </p>
+            </div>
+
         </div>
 
-        <div class="form-group">
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                autocomplete="current-password"
-                required
-            >
+    </div>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+    <div class="auth-form-section">
+
+        <div class="auth-form-card">
+
+            <div class="mobile-brand">
+                <span>✿</span> MindCare AI
+            </div>
+
+            <div class="form-heading">
+
+                <span class="form-eyebrow">
+                    A MOMENT JUST FOR YOU
+                </span>
+
+                <h2>It's good to see you.</h2>
+
+                <p>
+                    Sign in and continue your journey
+                    towards better wellbeing.
+                </p>
+
+            </div>
+
+
+            <form id="loginForm">
+
+                <div class="form-group auth-group">
+
+                    <label for="email">Email address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            autocomplete="email"
+                            maxlength="120"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group auth-group">
+
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">⌑</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            data-password-toggle="password"
+                            aria-label="Show password"
+                            aria-pressed="false"
+                        >
+                            Show
+                        </button>
+                    </div>
+
+                </div>
+
+
+                <button type="submit" class="btn auth-submit">
+                    <span>Sign in to MindCare</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+                <p
+                    id="loginMessage"
+                    class="form-message auth-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+
+            <div class="auth-divider">
+                <span>WELCOME TO YOUR SAFE SPACE</span>
+            </div>
+
+            <p class="form-switch auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('pages.register_page') }}">
+                    Create one
+                </a>
+            </p>
+
+            <p class="auth-privacy">
+                ♡ Take things one day at a time.
+            </p>
+
         </div>
 
-        <button type="submit" class="btn">
-            Login
-        </button>
+    </div>
 
-        <p id="loginMessage" class="form-message" role="status"></p>
-
-    </form>
-
-    <p class="form-switch">
-        Don't have an account?
-        <a href="{{ url_for('pages.register_page') }}">Register here</a>
-    </p>
-
-</div>
+</section>
 
 {% endblock %}
 

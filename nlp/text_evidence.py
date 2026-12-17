@@ -1,12 +1,32 @@
 import re
 
 EMOTION_KEYWORDS = {
-    "fear": ["worried", "scared", "afraid", "anxious", "nervous"],
-    "sadness": ["sad", "lonely", "unhappy", "hopeless", "crying"],
-    "anger": ["angry", "furious", "annoyed", "frustrated"],
-    "joy": ["happy", "excited", "glad", "cheerful", "proud"],
-    "surprise": ["surprised", "amazed", "astonished"],
-    "disgust": ["disgusted", "awful", "revolting"]
+    "fear": [
+        "worried", "worry", "scared", "afraid", "anxious", "nervous",
+        "terrified", "panic", "panicking", "frightened", "fear"
+    ],
+    "sadness": [
+        "sad", "lonely", "unhappy", "hopeless", "crying", "cry",
+        "depressed", "down", "miserable", "heartbroken", "hurt",
+        "empty", "tears"
+    ],
+    "anger": [
+        "angry", "furious", "annoyed", "frustrated", "mad",
+        "irritated", "hate", "rage"
+    ],
+    "joy": [
+        "happy", "excited", "glad", "cheerful", "proud", "great",
+        "good", "amazing", "wonderful", "fantastic", "awesome",
+        "love", "relieved", "grateful", "delighted", "thrilled"
+    ],
+    "surprise": [
+        "surprised", "amazed", "astonished", "shocked",
+        "unexpected", "wow"
+    ],
+    "disgust": [
+        "disgusted", "awful", "revolting", "gross", "disgusting",
+        "sickening", "horrible"
+    ]
 }
 
 

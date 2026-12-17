@@ -11,3 +11,4 @@ nltk
 joblib
 python-dotenv
 Flask-WTF
+emoji

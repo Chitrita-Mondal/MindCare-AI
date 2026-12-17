@@ -1,4 +1,3 @@
-
 from flask import Flask, render_template
 from flask_login import LoginManager
 
@@ -8,6 +7,8 @@ from database.models import User
 from routes.ai_routes import ai_bp
 from routes.auth_routes import auth_bp
 from routes.page_routes import pages_bp
+from routes.account_routes import account_bp
+
 
 def create_app(test_config=None):
     app = Flask(__name__)
@@ -26,6 +27,7 @@ def create_app(test_config=None):
     # Initialize Flask-Login
     login_manager.init_app(app)
     login_manager.login_view = None
+
     # Return JSON for unauthorized API requests
     @login_manager.unauthorized_handler
     def unauthorized():
@@ -42,9 +44,10 @@ def create_app(test_config=None):
         except (ValueError, TypeError):
             return None
 
-    # Register existing AI routes
+    # Register routes
     app.register_blueprint(ai_bp, url_prefix="/api/ai")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(account_bp, url_prefix="/api/account")
     app.register_blueprint(pages_bp)
 
     @app.route("/")

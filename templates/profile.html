@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}My Profile | MindCare AI{% endblock %}
+
+{% block navigation %}
+    <a href="#" id="dashboardLink">Dashboard</a>
+    <a href="/profile">Profile</a>
+    <button type="button" class="btn btn-secondary" id="logoutBtn">
+        Logout
+    </button>
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-container">
+
+    <div class="analysis-heading">
+        <p class="eyebrow">YOUR PROFILE</p>
+        <h1>My Profile</h1>
+        <p>Manage your account details and security.</p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Account Details</h2>
+        <p><strong>Username:</strong> <span id="profileUsername">Loading...</span></p>
+        <p><strong>Email:</strong> <span id="profileEmail">Loading...</span></p>
+        <p><strong>Member since:</strong> <span id="profileSince">Loading...</span></p>
+    </div>
+
+    <div class="profile-card">
+        <h2>Change Password</h2>
+
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" autocomplete="current-password">
+
+        <label for="newPassword">New password (at least 8 characters)</label>
+        <input type="password" id="newPassword" autocomplete="new-password">
+
+        <label for="confirmPassword">Confirm new password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password">
+
+        <button type="button" class="btn" id="changePasswordBtn">
+            Change Password
+        </button>
+        <p id="passwordMessage" class="form-message" role="status"></p>
+    </div>
+
+    <div class="danger-zone">
+        <h2>Delete my account</h2>
+        <p>
+            This permanently deletes your account and your data.
+            It cannot be undone. Type <strong>DELETE</strong> and enter
+            your password to confirm.
+        </p>
+        <input type="text" id="deleteConfirm" placeholder="Type DELETE" autocomplete="off">
+        <input type="password" id="deletePassword" placeholder="Enter your password" autocomplete="current-password">
+        <button type="button" class="btn btn-danger" id="deleteAccountBtn">
+            Delete Account
+        </button>
+        <p id="deleteMessage" class="form-message" role="status"></p>
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+<script src="{{ url_for('static', filename='js/profile.js') }}"></script>
+{% endblock %}
